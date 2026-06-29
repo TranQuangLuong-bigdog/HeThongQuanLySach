@@ -1,0 +1,202 @@
+﻿@model HeThongQuanLySach.Models.KhachHang
+
+@{
+
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+
+}
+<div class="card shadow">
+
+    <div class="card-header bg-primary text-white">
+
+        <h4>
+
+            Thông tin khách hàng
+
+        </h4>
+
+    </div>
+
+    <div class="card-body">
+
+        <p>
+
+            <b>Họ tên:</b>
+
+            @Model.HoTen
+
+        </p>
+
+        <p>
+
+            <b>Email:</b>
+
+            @Model.Email
+
+        </p>
+
+        <p>
+
+            <b>SĐT:</b>
+
+            @Model.Sdt
+
+        </p>
+
+        <p>
+
+            <b>Địa chỉ:</b>
+
+            @Model.DiaChi
+
+        </p>
+
+        <p>
+
+            <b>Ngày sinh:</b>
+
+            @Model.NgaySinh
+
+        </p>
+
+    </div>
+
+</div>
+<div class="card shadow mt-4">
+
+    <div class="card-header">
+
+        <h5>
+
+            Thông tin tài khoản
+
+        </h5>
+
+    </div>
+
+    <div class="card-body">
+
+        <p>
+
+            Tên đăng nhập
+
+            <b>
+
+                @Model.MaTkNavigation.TenDangNhap
+
+            </b>
+
+        </p>
+
+        <p>
+
+            Vai trò
+
+            <b>
+
+                @Model.MaTkNavigation.VaiTro
+
+            </b>
+
+        </p>
+
+        <p>
+
+            Trạng thái
+
+            @if (Model.MaTkNavigation.TrangThai == true)
+            {
+                <span class="badge bg-success">
+
+                    Hoạt động
+
+                </span>
+            }
+            else
+            {
+                <span class="badge bg-danger">
+
+                    Đã khóa
+
+                </span>
+            }
+
+        </p>
+
+    </div>
+
+</div>
+<div class="card shadow mt-4">
+
+    <div class="card-header">
+
+        <h5>
+
+            Lịch sử mua hàng
+
+        </h5>
+
+    </div>
+
+    <div class="card-body">
+
+        <table class="table">
+
+            <thead>
+
+                <tr>
+
+                    <th>Mã</th>
+
+                    <th>Ngày</th>
+
+                    <th>Tổng tiền</th>
+
+                    <th>Trạng thái</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                @foreach (var item in Model.DonHangs)
+                {
+
+                    <tr>
+
+                        <td>
+
+                            DH@item.MaDonHang.ToString("000")
+
+                        </td>
+
+                        <td>
+
+                            @item.NgayDat?.ToString("dd/MM/yyyy")
+
+                        </td>
+
+                        <td>
+
+                            @item.TongTien?.ToString("N0") đ
+
+                        </td>
+
+                        <td>
+
+                            @item.TrangThai
+
+                        </td>
+
+                    </tr>
+
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

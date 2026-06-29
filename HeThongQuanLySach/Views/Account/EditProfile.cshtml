@@ -1,0 +1,114 @@
+﻿@model HeThongQuanLySach.Models.KhachHang
+
+@{
+    ViewData["Title"] = "Cập nhật thông tin";
+}
+<div class="container mt-4">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-8">
+
+            <div class="card shadow">
+
+                <div class="card-header bg-warning">
+
+                    <h3 class="mb-0">
+
+                        Cập nhật thông tin
+
+                    </h3>
+
+                </div>
+
+                <div class="card-body">
+
+                    <form asp-action="EditProfile">
+
+                        <div class="mb-3">
+
+                            <label>Họ tên</label>
+
+                            <input asp-for="HoTen"
+                                   class="form-control" />
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label>Giới tính</label>
+
+                            <select asp-for="GioiTinh"
+                                    class="form-select">
+
+                                <option>Nam</option>
+
+                                <option>Nữ</option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label>Ngày sinh</label>
+
+                            <input asp-for="NgaySinh"
+                                   type="date"
+                                   class="form-control" />
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label>SĐT</label>
+
+                            <input asp-for="Sdt"
+                                   class="form-control" />
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label>Email</label>
+
+                            <input asp-for="Email"
+                                   class="form-control" />
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label>Địa chỉ</label>
+
+                            <textarea asp-for="DiaChi"
+                                      class="form-control"></textarea>
+
+                        </div>
+
+                        <button class="btn btn-success">
+
+                            <i class="fa-solid fa-floppy-disk"></i>
+
+                            Lưu
+
+                        </button>
+
+                        <a asp-action="Profile"
+                           class="btn btn-secondary">
+
+                            Hủy
+
+                        </a>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

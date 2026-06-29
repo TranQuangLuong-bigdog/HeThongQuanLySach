@@ -1,0 +1,85 @@
+﻿@model HeThongQuanLySach.Models.KhachHang
+
+@{
+    ViewData["Title"] = "Thông tin cá nhân";
+}
+
+<div class="container mt-4">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-8">
+
+            <div class="card shadow">
+
+                <div class="card-header bg-primary text-white">
+
+                    <h3 class="mb-0">
+                        <i class="fa-solid fa-user"></i>
+                        Thông tin cá nhân
+                    </h3>
+
+                </div>
+
+                <div class="card-body">
+
+                    <table class="table table-bordered">
+
+                        <tr>
+                            <th width="200">Họ tên</th>
+                            <td>@Model.HoTen</td>
+                        </tr>
+
+                        <tr>
+                            <th>Giới tính</th>
+                            <td>@Model.GioiTinh</td>
+                        </tr>
+
+                        <tr>
+                            <th>Ngày sinh</th>
+                            <td>@Model.NgaySinh</td>
+                        </tr>
+
+                        <tr>
+                            <th>Số điện thoại</th>
+                            <td>@Model.Sdt</td>
+                        </tr>
+
+                        <tr>
+                            <th>Email</th>
+                            <td>@Model.Email</td>
+                        </tr>
+
+                        <tr>
+                            <th>Địa chỉ</th>
+                            <td>@Model.DiaChi</td>
+                        </tr>
+
+                    </table>
+
+                    <a asp-action="EditProfile"
+                       class="btn btn-warning">
+
+                        <i class="fa-solid fa-pen"></i>
+
+                        Chỉnh sửa
+
+                    </a>
+
+                    <a asp-controller="Home"
+                       asp-action="Index"
+                       class="btn btn-secondary">
+
+                        Trang chủ
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

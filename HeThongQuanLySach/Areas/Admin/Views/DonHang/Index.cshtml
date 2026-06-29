@@ -1,0 +1,239 @@
+﻿@model IEnumerable<HeThongQuanLySach.Models.DonHang>
+
+@{
+    ViewData["Title"] = "Quản lý đơn hàng";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <h2>
+
+        Quản lý đơn hàng
+
+    </h2>
+
+</div>
+<div class="card shadow mb-4">
+
+    <div class="card-body">
+
+        <form method="get">
+
+            <div class="row">
+
+                <div class="col-md-5">
+
+                    <input class="form-control"
+                           name="keyword"
+                           value="@ViewBag.Keyword"
+                           placeholder="Tên khách hàng" />
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <select class="form-select"
+                            name="trangThai">
+
+                        <option value="">Tất cả trạng thái</option>
+
+                        <option>Chờ xác nhận</option>
+
+                        <option>Đang xử lý</option>
+
+                        <option>Đang giao</option>
+
+                        <option>Đã giao</option>
+
+                    </select>
+
+                </div>
+
+                <div class="col-md-2">
+
+                    <button class="btn btn-primary w-100">
+
+                        Lọc
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+<div class="card shadow">
+
+    <div class="card-body">
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success">
+
+                @TempData["Success"]
+
+            </div>
+        }
+
+        <table class="table table-hover align-middle">
+
+            <thead class="table-dark">
+
+                <tr>
+
+                    <th>Mã</th>
+
+                    <th>Khách hàng</th>
+
+                    <th>Ngày đặt</th>
+
+                    <th>Tổng tiền</th>
+
+                    <th>Trạng thái</th>
+
+                    <th width="320">Thao tác</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                @foreach (var item in Model)
+                {
+
+                    <tr>
+
+                        <td>
+
+                            DH@(item.MaDonHang.ToString("000"))
+
+                        </td>
+
+                        <td>
+
+                            @item.MaKhNavigation.HoTen
+
+                        </td>
+
+                        <td>
+
+                            @item.NgayDat
+
+                        </td>
+
+                        <td>
+
+                            @item.TongTien?.ToString("N0") đ
+
+                        </td>
+
+                        <td>
+
+                            @if (item.TrangThai == "Đã giao")
+                            {
+                                <span class="badge bg-success">
+                                    Đã giao
+                                </span>
+                            }
+                            else if (item.TrangThai == "Đang giao")
+                            {
+                                <span class="badge bg-info">
+                                    Đang giao
+                                </span>
+                            }
+                            else if (item.TrangThai == "Đang xử lý")
+                            {
+                                <span class="badge bg-warning">
+                                    Đang xử lý
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger">
+                                    Chờ xác nhận
+                                </span>
+                            }
+
+                        </td>
+
+                        <td>
+
+                            <a asp-action="Details"
+                               asp-route-id="@item.MaDonHang"
+                               class="btn btn-info btn-sm text-white">
+
+                                <i class="fa-solid fa-eye"></i>
+
+                            </a>
+
+                            <a asp-action="EditStatus"
+                               asp-route-id="@item.MaDonHang"
+                               class="btn btn-warning btn-sm">
+
+                                <i class="fa-solid fa-pen"></i>
+
+                            </a>
+
+                        </td>
+                        <td>
+
+                            @if (item.TrangThai == "Chờ xác nhận")
+                            {
+                                <a asp-action="Duyet"
+                                   asp-route-id="@item.MaDonHang"
+                                   class="btn btn-success btn-sm">
+                                    Duyệt
+                                </a>
+
+                                <a asp-action="Huy"
+                                   asp-route-id="@item.MaDonHang"
+                                   class="btn btn-danger btn-sm">
+                                    Hủy
+                                </a>
+                            }
+                            else if (item.TrangThai == "Đang xử lý")
+                            {
+                                <a asp-action="GiaoHang"
+                                   asp-route-id="@item.MaDonHang"
+                                   class="btn btn-primary btn-sm">
+                                    Giao hàng
+                                </a>
+                            }
+                            else if (item.TrangThai == "Đang giao")
+                            {
+                                <a asp-action="HoanThanh"
+                                   asp-route-id="@item.MaDonHang"
+                                   class="btn btn-success btn-sm">
+                                    Hoàn thành
+                                </a>
+                            }
+                            else if (item.TrangThai == "Đã giao")
+                            {
+                                <span class="badge bg-success">
+                                    Đã giao
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger">
+                                    Đã hủy
+                                </span>
+                            }
+
+                        </td>
+
+                    </tr>
+
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

@@ -1,0 +1,449 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+    
+
+<div class="row">
+
+    <div class="col-lg-3 col-md-6 mb-4">
+
+        <div class="dashboard-card bg-primary">
+
+            <div class="card-icon">
+
+                <i class="fa-solid fa-book"></i>
+
+            </div>
+
+            <div class="card-info">
+
+                <h2>@ViewBag.TongSach</h2>
+
+                <span>Tổng sách</span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-3 col-md-6 mb-4">
+
+        <div class="dashboard-card bg-success">
+
+            <div class="card-icon">
+
+                <i class="fa-solid fa-users"></i>
+
+            </div>
+
+            <div class="card-info">
+
+                <h2>@ViewBag.TongKhachHang</h2>
+
+                <span>Khách hàng</span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-3 col-md-6 mb-4">
+
+        <div class="dashboard-card bg-warning">
+
+            <div class="card-icon">
+
+                <i class="fa-solid fa-cart-shopping"></i>
+
+            </div>
+
+            <div class="card-info">
+
+                <h2>@ViewBag.TongDonHang</h2>
+
+                <span>Đơn hàng</span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="row mt-4">
+
+    <div class="col-md-4">
+
+        <div class="card dashboard-card bg-danger">
+
+            <i class="fa-solid fa-building"></i>
+
+            <h3>@ViewBag.TongNXB</h3>
+
+            <p>Nhà xuất bản</p>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card dashboard-card bg-info">
+
+            <i class="fa-solid fa-layer-group"></i>
+
+            <h3>@ViewBag.TongTheLoai</h3>
+
+            <p>Thể loại</p>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-3 col-md-6 mb-4">
+
+        <div class="dashboard-card bg-danger">
+
+            <div class="card-icon">
+
+                <i class="fa-solid fa-money-bill-wave"></i>
+
+            </div>
+
+            <div class="card-info">
+
+                <h2>
+
+                    @String.Format("{0:N0}", ViewBag.DoanhThu)
+
+                </h2>
+
+                <span>Doanh thu</span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<div class="card shadow mt-4">
+
+    <div class="card-header">
+
+        <h5>
+
+            Đơn hàng mới nhất
+
+        </h5>
+
+    </div>
+
+    <div class="card-body">
+
+        <table class="table table-hover">
+
+            <thead>
+
+                <tr>
+
+                    <th>Mã</th>
+
+                    <th>Khách hàng</th>
+
+                    <th>Ngày</th>
+
+                    <th>Tổng tiền</th>
+
+                    <th>Trạng thái</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                @foreach (var item in ViewBag.DonHangMoi)
+                {
+                    <tr>
+
+                        <td>
+
+                            #@item.MaDonHang
+
+                        </td>
+
+                        <td>
+
+                            @item.MaKhNavigation.HoTen
+
+                        </td>
+
+                        <td>
+
+                            @item.NgayDat.ToString("dd/MM/yyyy")
+
+                        </td>
+
+                        <td>
+
+                            @item.TongTien.ToString("N0") đ
+
+                        </td>
+
+                        <td>
+
+                            @item.TrangThai
+
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+<div class="row mt-4">
+
+    <div class="col-lg-8">
+
+        <div class="card shadow">
+
+            <div class="card-header">
+
+                <h5>
+
+                    Doanh thu
+
+                </h5>
+
+            </div>
+
+            <div class="card-body">
+
+                <canvas id="revenueChart"></canvas>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-4">
+
+        <div class="card shadow">
+
+            <div class="card-header">
+
+                <h5>
+
+                    Thể loại
+
+                </h5>
+
+            </div>
+
+            <div class="card-body">
+
+                <canvas id="categoryChart"></canvas>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<div class="row mt-4">
+
+    <div class="col-lg-4">
+
+        <div class="card-header bg-warning text-dark">
+
+            ⚠ Sách sắp hết
+
+        </div>
+
+        <div class="col-lg-4">
+
+            @foreach (var item in ViewBag.SapHet)
+            {
+                <div class="d-flex justify-content-between mb-2">
+
+                    <span>@item.TenSach</span>
+
+                    <span class="badge bg-danger">
+
+                        @item.SoLuongTon
+
+                    </span>
+
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+</div>
+<div class="card shadow">
+
+    <div class="card-header bg-danger text-white">
+
+        🔥 Top 5 sách bán chạy
+
+    </div>
+
+    <div class="card-body">
+
+        @foreach (var item in ViewBag.TopSach)
+        {
+            <div class="d-flex align-items-center mb-3">
+
+                <img src="~/images/books/@item.AnhBia"
+                     width="55"
+                     class="me-3 rounded" />
+
+                <div>
+
+                    <strong>@item.TenSach</strong>
+
+                    <br />
+
+                    Đã bán:
+                    <b>@item.TongBan</b>
+
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+</div>
+<div class="card shadow mt-4">
+
+    <div class="card-header bg-primary text-white">
+
+        <h5>📈 Doanh thu theo tháng</h5>
+
+    </div>
+
+    <div class="card-body">
+
+        <canvas id="chartDoanhThu" height="120"></canvas>
+
+    </div>
+
+</div>
+<div class="row mt-4">
+
+    <div class="col-lg-4">
+
+        <div class="card bg-success text-white">
+
+            <div class="card-body">
+
+                <h3>
+
+                    @(((decimal?)ViewBag.DoanhThuHomNay ?? 0).ToString("N0")) đ
+
+                </h3>
+
+                <p>
+
+                    Doanh thu hôm nay
+
+                </p>
+
+            </div>
+
+        </<div>
+
+    </div>
+
+</div>
+@section Scripts {
+
+    <script>
+
+        const labels = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(ViewBag.Labels));
+
+        const data = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(ViewBag.Data));
+
+        new Chart(document.getElementById('chartDoanhThu'),{
+
+            type:'bar',
+
+            data:{
+
+                labels:labels,
+
+                datasets:[{
+
+                    label:'Doanh thu',
+
+                    data:data,
+
+                    borderWidth:1
+
+                }]
+
+            },
+
+            options:{
+
+                responsive:true,
+
+                scales:{
+
+                    y:{
+
+                        beginAtZero:true
+
+                    }
+
+                }
+
+            }
+
+        });
+                const category = document.getElementById("categoryChart");
+
+        new Chart(category, {
+            type: "pie",
+            data: {
+                labels: [
+                    "Chờ xác nhận",
+                    "Đang giao",
+                    "Đã giao",
+                    "Đã hủy"
+                ],
+                datasets: [{
+                    data: [
+                        @ViewBag.DonChoXacNhan,
+                        @ViewBag.DonDangGiao,
+                        @ViewBag.DonDaGiao,
+                        @ViewBag.DonHuy
+                    ],
+                    backgroundColor: [
+                    "#ffc107",
+                    "#0d6efd",
+                    "#198754",
+                    "#dc3545"
+                    ]
+                }]
+            }
+        });
+
+    </script>
+
+}

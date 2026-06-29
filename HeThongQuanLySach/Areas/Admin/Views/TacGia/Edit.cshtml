@@ -1,0 +1,119 @@
+﻿@model HeThongQuanLySach.ViewModels.SachVM
+
+@{
+
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+
+}
+<form asp-action="Edit"
+      method="post"
+      enctype="multipart/form-data">
+
+    <div class="card shadow">
+        <div class="mb-3">
+            <label asp-for="TenSach" class="form-label"></label>
+            <input asp-for="MaSach" type="hidden" />
+            <span asp-validation-for="TenSach" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Tác giả</label>
+            <select asp-for="MaTacGia"
+                    asp-items="ViewBag.TacGia"
+                    class="form-select">
+            </select>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Thể loại</label>
+            <select asp-for="MaTheLoai"
+                    asp-items="ViewBag.TheLoai"
+                    class="form-select">
+            </select>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Nhà xuất bản</label>
+            <select asp-for="MaNxb"
+                    asp-items="ViewBag.NXB"
+                    class="form-select">
+            </select>
+        </div>
+        <div class="mb-3">
+            <label asp-for="GiaNhap"></label>
+            <input asp-for="GiaNhap"
+                   class="form-control" />
+        </div>
+        <div class="mb-3">
+            <label asp-for="GiaBan"></label>
+            <input asp-for="GiaBan"
+                   class="form-control" />
+        </div>
+        <div class="mb-3">
+            <label asp-for="SoLuongTon"></label>
+            <input asp-for="SoLuongTon"
+                   class="form-control" />
+        </div>
+        <div class="mb-3">
+            <label asp-for="NamXuatBan"></label>
+            <input asp-for="NamXuatBan"
+                   class="form-control" />
+        </div>
+        <div class="mb-3">
+            <label asp-for="MoTa"></label>
+            <textarea asp-for="MoTa"
+                      rows="5"
+                      class="form-control">
+            </textarea>
+        </div>
+        <div class="mb-3">
+
+            <label class="form-label">
+
+                Ảnh bìa
+
+            </label>
+
+            <input asp-for="ImageFile"
+                   type="file"
+                   class="form-control"
+                   accept="image/*"
+                   onchange="previewImage(event)" />
+
+        </div>
+        <div class="mb-3 text-center">
+            <img id="preview"
+                 src="~/images/books/@Model.AnhBia"
+                 width="220" />
+
+        </div>
+        <div class="text-end">
+
+            <button class="btn btn-warning">
+
+                Cập nhật
+
+            </button>
+
+            <a asp-action="Index"
+               class="btn btn-secondary">
+
+                Quay lại
+
+            </a>
+
+        </div>
+    </div>
+</form>
+@section Scripts {
+
+    <script>
+
+        function previewImage(event){
+
+            let img=document.getElementById("preview");
+
+            img.src=URL.createObjectURL(event.target.files[0]);
+
+        }
+
+    </script>
+
+}

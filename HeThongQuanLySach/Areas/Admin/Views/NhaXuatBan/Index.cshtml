@@ -1,0 +1,124 @@
+﻿@model IEnumerable<HeThongQuanLySach.Models.NhaXuatBan>
+
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="d-flex justify-content-between mb-3">
+
+    <h2>Quản lý nhà xuất bản</h2>
+
+    <a asp-action="Create"
+       class="btn btn-success">
+
+        <i class="fa fa-plus"></i>
+
+        Thêm nhà xuất bản
+
+    </a>
+
+</div>
+
+<form method="get">
+
+    <div class="row mb-3">
+
+        <div class="col-md-4">
+
+            <input class="form-control"
+                   name="keyword"
+                   value="@ViewBag.Keyword"
+                   placeholder="Tìm nhà xuất bản..." />
+
+        </div>
+
+        <div class="col-md-2">
+
+            <button class="btn btn-primary">
+
+                Tìm
+
+            </button>
+
+        </div>
+
+    </div>
+
+</form>
+
+<table class="table table-bordered">
+
+    <thead class="table-dark">
+
+        <tr>
+
+            <th>Mã</th>
+
+            <th>Tên nhà xuất bản</th>
+
+            <th>Số sách</th>
+
+            <th width="170"></th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+
+                <td>@item.MaNxb</td>
+
+                <td>@item.TenNxb</td>
+
+                <td>@item.Saches.Count</td>
+
+                <td>
+
+                    <a asp-action="Edit"
+                       asp-route-id="@item.MaNxb"
+                       class="btn btn-warning btn-sm">
+
+                        <i class="fa fa-edit"></i>
+
+                    </a>
+
+                    <a asp-action="Delete"
+                       asp-route-id="@item.MaNxb"
+                       class="btn btn-danger btn-sm">
+
+                        <i class="fa fa-trash"></i>
+
+                    </a>
+
+                </td>
+
+            </tr>
+            <td width="150">
+
+                <a asp-action="Edit"
+                   asp-route-id="@item.MaNxb"
+                   class="btn btn-warning btn-sm">
+
+                    <i class="fa-solid fa-pen"></i>
+
+                </a>
+
+                <a asp-action="Delete"
+                   asp-route-id="@item.MaNxb"
+                   class="btn btn-danger btn-sm"
+                   onclick="return confirm('Xóa nhà xuất bản này?')">
+
+                    <i class="fa-solid fa-trash"></i>
+
+                </a>
+
+            </td>
+        }
+
+    </tbody>
+
+</table>

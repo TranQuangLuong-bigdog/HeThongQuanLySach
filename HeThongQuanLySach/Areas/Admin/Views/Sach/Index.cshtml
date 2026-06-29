@@ -1,0 +1,234 @@
+﻿@model IEnumerable<HeThongQuanLySach.Models.Sach>
+
+@{
+    ViewData["Title"] = "Quản lý sách";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <h2>Quản lý sách</h2>
+
+    <a asp-action="Create" class="btn btn-success">
+        <i class="fa-solid fa-plus"></i>
+        Thêm sách
+    </a>
+
+</div>
+
+<div class="card shadow">
+
+    <div class="card-body">
+
+        <form method="get" class="row mb-4">
+
+            <div class="col-md-5">
+
+                <input type="text"
+                       name="keyword"
+                       value="@ViewBag.Keyword"
+                       class="form-control"
+                       placeholder="Tìm theo tên sách hoặc tác giả..." />
+
+            </div>
+
+            <div class="col-md-2">
+
+                <button class="btn btn-primary w-100">
+                    <i class="fa fa-search"></i>
+                    Tìm
+                </button>
+
+            </div>
+
+            <div class="col-md-2">
+
+                <a asp-action="Index"
+                   class="btn btn-secondary w-100">
+
+                    Làm mới
+
+                </a>
+
+            </div>
+
+        </form>
+
+        <p class="text-muted">
+
+            Có <strong>@Model.Count()</strong> cuốn sách
+
+        </p>
+
+        <table class="table table-bordered table-hover align-middle">
+
+            <thead class="table-dark">
+
+                <tr>
+
+                    <th width="90">Ảnh</th>
+
+                    <th>Tên sách</th>
+
+                    <th>Tác giả</th>
+
+                    <th>Thể loại</th>
+
+                    <th>NXB</th>
+
+                    <th>Giá bán</th>
+
+                    <th>Tồn kho</th>
+
+                    <th width="170">Thao tác</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                @foreach (var item in Model)
+                {
+                    <tr>
+
+                        <td>
+
+                            <img src="~/images/books/@item.AnhBia"
+                                 width="60"
+                                 class="rounded shadow" />
+
+                        </td>
+
+                        <td>@item.TenSach</td>
+
+                        <td>@item.MaTacGiaNavigation.TenTacGia</td>
+
+                        <td>@item.MaTheLoaiNavigation.TenTheLoai</td>
+
+                        <td>@item.MaNxbNavigation.TenNxb</td>
+
+                        <td>@item.GiaBan?.ToString("N0") đ</td>
+
+                        <td>@item.SoLuongTon</td>
+
+                        <td>
+
+                            <a asp-action="Details"
+                               asp-route-id="@item.MaSach"
+                               class="btn btn-info btn-sm"
+                               title="Chi tiết">
+
+                                <i class="fa fa-eye"></i>
+
+                            </a>
+
+                            <a asp-action="Edit"
+                               asp-route-id="@item.MaSach"
+                               class="btn btn-warning btn-sm"
+                               title="Sửa">
+
+                                <i class="fa fa-edit"></i>
+
+                            </a>
+
+                            <button type="button"
+                                    class="btn btn-danger btn-sm btn-delete"
+                                    data-id="@item.MaSach"
+                                    data-name="@item.TenSach">
+
+                                <i class="fa fa-trash"></i>
+
+                            </button>
+
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+        @if (ViewBag.TotalPages > 1)
+        {
+            <nav>
+
+                <ul class="pagination justify-content-center">
+
+                    @for (int i = 1; i <= ViewBag.TotalPages; i++)
+                    {
+                        <li class="page-item @(i == ViewBag.CurrentPage ? "active" : "")">
+
+                            <a class="page-link"
+                               asp-action="Index"
+                               asp-route-page="@i"
+                               asp-route-keyword="@ViewBag.Keyword">
+
+                                @i
+
+                            </a>
+
+                        </li>
+                    }
+
+                </ul>
+
+            </nav>
+        }
+
+    </div>
+
+</div>
+<form id="deleteForm" method="post">
+    @Html.AntiForgeryToken()
+</form>
+@section Scripts {
+
+    <script>
+
+        document.querySelectorAll(".btn-delete").forEach(button => {
+
+            button.addEventListener("click", function () {
+
+                let id = this.dataset.id;
+
+                let name = this.dataset.name;
+
+                Swal.fire({
+
+                    title: "Xóa sách?",
+
+                    text: "Bạn có chắc muốn xóa '" + name + "' ?",
+
+                    icon: "warning",
+
+                    showCancelButton: true,
+
+                    confirmButtonText: "Xóa",
+
+                    cancelButtonText: "Hủy",
+
+                    confirmButtonColor: "#dc3545"
+
+                }).then((result) => {
+
+                    if (result.isConfirmed) {
+
+                        let form = document.getElementById("deleteForm");
+
+                        form.action = "/Admin/Sach/Delete/" + id;
+
+                        form.submit();
+
+                    }
+
+                });
+
+            });
+
+        });
+
+    </script>
+
+}

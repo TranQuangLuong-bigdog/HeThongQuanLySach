@@ -1,0 +1,151 @@
+﻿@model List<HeThongQuanLySach.ViewModels.CartItem>
+
+@{
+    ViewData["Title"] = "Giỏ hàng";
+}
+
+<div class="container mt-5">
+
+    <h2>🛒 Giỏ hàng</h2>
+
+    <table class="table table-bordered">
+
+        <thead>
+
+            <tr>
+
+                <th>Ảnh</th>
+
+                <th>Sách</th>
+
+                <th>Giá</th>
+
+                <th>SL</th>
+
+                <th>Thành tiền</th>
+
+                <th></th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            @foreach (var item in Model)
+            {
+                <tr>
+
+                    <td width="120">
+
+                        <img src="~/images/@item.AnhBia"
+                             style="height:100px" />
+
+                    </td>
+
+                    <td>
+
+                        @item.TenSach
+
+                    </td>
+
+                    <td>
+
+                        @item.GiaBan.ToString("N0") đ
+
+                    </td>
+
+                    <td>
+
+                        <td>
+
+                            <a asp-action="Decrease"
+                               asp-route-id="@item.MaSach"
+                               class="btn btn-sm btn-danger">
+
+                                -
+
+                            </a>
+
+                            <span class="mx-2 fw-bold">
+
+                                @item.SoLuong
+
+                            </span>
+
+                            <a asp-action="Increase"
+                               asp-route-id="@item.MaSach"
+                               class="btn btn-sm btn-success">
+
+                                +
+
+                            </a>
+
+                        </td>
+
+                    </td>
+
+                    <td>
+
+                        @item.ThanhTien.ToString("N0") đ
+
+                    </td>
+
+                    <td>
+
+                        <a asp-action="Remove"
+                           asp-route-id="@item.MaSach"
+                           class="btn btn-danger">
+
+                            Xóa
+
+                        </a>
+
+                    </td>
+
+                </tr>
+            }
+
+
+        </tbody>
+        <tfoot>
+
+            <tr>
+
+                <td colspan="4"
+                    class="text-end">
+
+                    <b>Tổng tiền</b>
+
+                </td>
+
+                <td>
+
+                    <b>
+
+                        @Model.Sum(x => x.ThanhTien).ToString("N0") đ
+
+                    </b>
+
+                </td>
+
+                <td></td>
+
+            </tr>
+
+        </tfoot>
+        <div class="text-end mt-4">
+
+            <a asp-action="Checkout"
+               class="btn btn-lg btn-danger">
+
+                <i class="fa fa-credit-card"></i>
+
+                ĐẶT HÀNG
+
+            </a>
+
+        </div>
+    </table>
+
+</div>

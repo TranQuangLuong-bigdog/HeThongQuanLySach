@@ -1,0 +1,54 @@
+﻿@{
+    ViewData["Title"] = "Thanh toán";
+}
+
+<div class="container mt-5">
+
+    <h2>
+
+        Thông tin nhận hàng
+
+    </h2>
+
+    <form asp-action="PlaceOrder"
+          method="post">
+
+        <div class="mb-3">
+
+            <label>
+
+                Địa chỉ nhận hàng
+
+            </label>
+
+            <input type="text"
+                   name="diaChi"
+                   class="form-control"
+                   required />
+
+        </div>
+
+        <div class="mb-3">
+
+            <label>
+
+                Ghi chú
+
+            </label>
+
+            <textarea class="form-control"
+                      name="ghiChu">
+
+</textarea>
+
+        </div>
+
+        <button class="btn btn-danger">
+
+            Đặt hàng
+
+        </button>
+
+    </form>
+
+</div>

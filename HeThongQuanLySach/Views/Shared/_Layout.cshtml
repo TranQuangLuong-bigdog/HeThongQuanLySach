@@ -1,0 +1,490 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>@ViewData["Title"] - Hệ Thống Quản Lý Sách</title>
+
+    <link href="~/lib/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <link href="~/css/site.css" rel="stylesheet" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+
+<body>
+    <!-- ================= TOP BAR ================= -->
+
+    <div class="top-bar">
+
+        <div class="container">
+
+            <div class="d-flex justify-content-between align-items-center flex-wrap">
+
+                <div class="top-left">
+
+                    <span>
+
+                        <i class="fa-solid fa-truck-fast"></i>
+
+                        Miễn phí vận chuyển đơn từ 299.000đ
+
+                    </span>
+
+                    <span>
+
+                        <i class="fa-solid fa-shield-halved"></i>
+
+                        Cam kết chính hãng
+
+                    </span>
+
+                </div>
+
+                <div class="top-right">
+
+                    <a href="#">
+
+                        <i class="fa-solid fa-phone"></i>
+
+                        1900 9999
+
+                    </a>
+
+                    <a href="#">
+
+                        <i class="fa-solid fa-location-dot"></i>
+
+                        Hà Nội
+
+                    </a>
+
+                    <a href="#">
+
+                        <i class="fa-solid fa-circle-question"></i>
+
+                        Hỗ trợ
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+    <!-- ================= HEADER ================= -->
+
+    <header class="header-main shadow-sm">
+
+        <div class="container">
+
+            <div class="row align-items-center gy-3">
+
+                <!-- LOGO -->
+                <div class="col-lg-2 col-md-12 text-center text-lg-start">
+
+                    <a asp-controller="Home"
+                       asp-action="Index"
+                       class="logo">
+
+                        <i class="fa-solid fa-book-open-reader"></i>
+
+                        <span>BookStore</span>
+
+                    </a>
+
+                </div>
+
+                <!-- SEARCH -->
+                <div class="col-lg-6 col-md-12">
+
+                    <form asp-controller="Home" asp-action="Index" method="get">
+
+                        <div class="search-box">
+
+                            <input type="text"
+                                   name="keyword"
+                                   placeholder="Tìm kiếm sách, tác giả..."
+                                   autocomplete="off" />
+
+                            <button type="submit">
+
+                                <i class="fa-solid fa-magnifying-glass"></i>
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+                <!-- RIGHT -->
+                <div class="col-lg-4">
+
+                    <div class="header-right">
+
+                        <!-- USER -->
+
+                        <div class="user-menu">
+
+                            @if (Context.Session.GetString("HoTen") == null)
+                            {
+                                <a href="#">
+
+                                    <i class="fa-regular fa-user"></i>
+
+                                    <div class="user-text">
+
+                                        <small>Tài khoản</small>
+
+                                        <strong>Đăng nhập</strong>
+
+                                    </div>
+
+                                </a>
+
+                                <div class="user-dropdown">
+
+                                    <a asp-controller="Account"
+                                       asp-action="Login">
+
+                                        <i class="fa-solid fa-right-to-bracket"></i>
+
+                                        Đăng nhập
+
+                                    </a>
+
+                                    <a asp-controller="Account"
+                                       asp-action="Register">
+
+                                        <i class="fa-solid fa-user-plus"></i>
+
+                                        Đăng ký
+
+                                    </a>
+
+                                </div>
+                            }
+                            else
+                            {
+                                <a href="#">
+
+                                    <i class="fa-solid fa-circle-user"></i>
+
+                                    <div class="user-text">
+
+                                        <small>Xin chào</small>
+
+                                        <strong>
+                                            @(Context.Session.GetString("HoTen")
+                                                ?? Context.Session.GetString("UserName"))
+                                        </strong>
+
+                                    </div>
+
+                                </a>
+
+                                <div class="user-dropdown">
+
+                                    <a asp-controller="Cart"
+                                       asp-action="Index">
+
+                                        <i class="fa-solid fa-cart-shopping"></i>
+
+                                        Giỏ hàng
+
+                                    </a>
+
+                                    <a asp-controller="Profile"
+                                       asp-action="Index">
+
+                                        <i class="fa-solid fa-user"></i>
+
+                                        Thông tin cá nhân
+
+                                    </a>
+
+                                    <a asp-controller="DonHang"
+                                       asp-action="Index">
+
+                                        <i class="fa-solid fa-box"></i>
+
+                                        Đơn hàng
+
+                                    </a>
+
+                                    <hr />
+
+                                    <a asp-controller="Account"
+                                       asp-action="Logout">
+
+                                        <i class="fa-solid fa-right-from-bracket"></i>
+
+                                        Đăng xuất
+
+                                    </a>
+
+                                </div>
+                            }
+
+                        </div>
+
+                        <!-- FAVORITE -->
+
+                        <a href="#" class="header-icon">
+
+                            <i class="fa-regular fa-heart"></i>
+
+                        </a>
+
+                        <!-- CART -->
+
+                        <a asp-controller="Cart"
+                           asp-action="Index"
+                           class="header-cart">
+
+                            <i class="fa-solid fa-cart-shopping"></i>
+
+                            <span class="cart-count">
+
+                                0
+
+                            </span>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+    <!-- ================= NAVIGATION ================= -->
+
+    <nav class="menu-main shadow-sm">
+
+        <div class="container">
+
+            <ul class="main-menu">
+
+                <li>
+                    <a asp-controller="Home"
+                       asp-action="Index">
+                        <i class="fa-solid fa-house"></i>
+                        Trang chủ
+                    </a>
+                </li>
+
+                <li>
+                    <a asp-controller="Home"
+                       asp-action="Index"
+                       asp-fragment="featured">
+                        Nổi bật
+                    </a>
+                </li>
+
+                <li>
+                    <a asp-controller="Home"
+                       asp-action="Index"
+                       asp-fragment="newbook">
+                        Sách mới
+                    </a>
+                </li>
+
+                <li>
+                    <a asp-controller="Home"
+                       asp-action="Index"
+                       asp-fragment="bestseller">
+                        Bán chạy
+                    </a>
+                </li>
+
+                <li>
+                    <a asp-controller="Home"
+                       asp-action="Index"
+                       asp-fragment="category">
+                        Thể loại
+                    </a>
+                </li>
+
+                <li>
+                    <a asp-controller="Home"
+                       asp-action="Index"
+                       asp-fragment="contact">
+                        Liên hệ
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+
+    </nav>
+
+    <!-- ================= MAIN ================= -->
+
+    <div class="container-fluid p-0">
+
+        @RenderBody()
+
+    </div>
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="footer" id="contact">
+
+        <div class="container">
+
+            <div class="row gy-4">
+
+                <!-- Cột 1 -->
+                <div class="col-lg-4 col-md-6">
+
+                    <h4 class="footer-title">
+
+                        <i class="fa-solid fa-book-open-reader"></i>
+
+                        BookStore
+
+                    </h4>
+
+                    <p class="footer-text">
+
+                        Hệ thống bán sách trực tuyến với hàng nghìn đầu sách thuộc nhiều lĩnh vực khác nhau.
+
+                    </p>
+
+                    <div class="footer-contact">
+
+                        <p>
+
+                            <i class="fa-solid fa-location-dot"></i>
+
+                            Hà Nội, Việt Nam
+
+                        </p>
+
+                        <p>
+
+                            <i class="fa-solid fa-phone"></i>
+
+                            1900 9999
+
+                        </p>
+
+                        <p>
+
+                            <i class="fa-solid fa-envelope"></i>
+
+                            bookstore@gmail.com
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- Cột 2 -->
+                <div class="col-lg-2 col-md-6">
+
+                    <h5>Danh mục</h5>
+
+                    <ul class="footer-menu">
+
+                        <li><a href="#">Sách mới</a></li>
+
+                        <li><a href="#">Bán chạy</a></li>
+
+                        <li><a href="#">Khuyến mãi</a></li>
+
+                        <li><a href="#">Tác giả</a></li>
+
+                    </ul>
+
+                </div>
+
+                <!-- Cột 3 -->
+                <div class="col-lg-3 col-md-6">
+
+                    <h5>Hỗ trợ</h5>
+
+                    <ul class="footer-menu">
+
+                        <li><a href="#">Hướng dẫn mua hàng</a></li>
+
+                        <li><a href="#">Đổi trả</a></li>
+
+                        <li><a href="#">Thanh toán</a></li>
+
+                        <li><a href="#">Chính sách bảo mật</a></li>
+
+                    </ul>
+
+                </div>
+
+                <!-- Cột 4 -->
+                <div class="col-lg-3 col-md-6">
+
+                    <h5>Kết nối với chúng tôi</h5>
+
+                    <div class="footer-social">
+
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+
+                    </div>
+
+                    <div class="payment-box">
+
+                        <h6>Thanh toán</h6>
+
+                        <div class="payment-icons">
+
+                            <i class="fa-brands fa-cc-visa"></i>
+
+                            <i class="fa-brands fa-cc-mastercard"></i>
+
+                            <i class="fa-solid fa-money-bill-wave"></i>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <hr>
+
+            <div class="footer-bottom">
+
+                © 2026 BookStore - Thiết kế bởi Nguyễn Khắc Hiếu
+
+            </div>
+
+        </div>
+
+    </footer>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+
+</html>

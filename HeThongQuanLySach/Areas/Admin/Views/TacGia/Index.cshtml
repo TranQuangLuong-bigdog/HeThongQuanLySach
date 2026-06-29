@@ -1,0 +1,212 @@
+﻿@model IEnumerable<HeThongQuanLySach.Models.TacGium>
+
+@{
+    ViewData["Title"] = "Quản lý tác giả";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+<form method="get">
+
+    <div class="row mb-3">
+
+        <div class="col-md-5">
+
+            <input class="form-control"
+                   name="keyword"
+                   value="@ViewBag.Keyword"
+                   placeholder="Nhập tên tác giả..." />
+
+        </div>
+
+        <div class="col-md-2">
+
+            <button class="btn btn-primary">
+
+                <i class="fa-solid fa-search"></i>
+
+                Tìm kiếm
+
+            </button>
+
+        </div>
+
+    </div>
+
+</form>
+<table class="table table-hover align-middle">
+
+    <thead class="table-dark">
+
+        <tr>
+
+            <th>Tên tác giả</th>
+
+            <th>Quốc tịch</th>
+
+            <th>Mô tả</th>
+
+            <th width="170">
+
+                Thao tác
+
+            </th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        @foreach (var item in Model)
+        {
+
+            <tr>
+
+                <td>
+
+                    @item.TenTacGia
+
+                </td>
+
+                <td>
+
+                    @item.QuocTich
+
+                </td>
+
+                <td>
+
+                    @item.MoTa
+
+                </td>
+
+                <td>
+
+                    <a class="btn btn-info btn-sm">
+
+                        <i class="fa-solid fa-eye"></i>
+
+                    </a>
+
+                    <a class="btn btn-warning btn-sm">
+
+                        <i class="fa-solid fa-pen"></i>
+
+                    </a>
+
+                    <a class="btn btn-danger btn-sm">
+
+                        <i class="fa-solid fa-trash"></i>
+
+                    </a>
+
+                </td>
+
+            </tr>
+
+        }
+
+    </tbody>
+
+</table>
+<div class="d-flex justify-content-between mb-3">
+
+    <h2>Quản lý tác giả</h2>
+
+    <button class="btn btn-success"
+            data-bs-toggle="modal"
+            data-bs-target="#createModal">
+
+        <i class="fa-solid fa-plus"></i>
+
+        Thêm tác giả
+
+    </button>
+
+</div>
+<div class="modal fade"
+     id="createModal">
+
+    <div class="modal-dialog modal-lg">
+
+        <div class="modal-content">
+
+            <div class="modal-header bg-success text-white">
+
+                <h5>
+
+                    Thêm tác giả
+
+                </h5>
+
+                <button class="btn-close"
+                        data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <form asp-action="Create"
+                      method="post">
+
+                    <div class="mb-3">
+
+                        <label>
+
+                            Tên tác giả
+
+                        </label>
+
+                        <input name="TenTacGia"
+                               class="form-control" />
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label>
+
+                            Quốc tịch
+
+                        </label>
+
+                        <input name="QuocTich"
+                               class="form-control" />
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label>
+
+                            Mô tả
+
+                        </label>
+
+                        <textarea name="MoTa"
+                                  rows="5"
+                                  class="form-control">
+
+</textarea>
+
+                    </div>
+
+                    <div class="text-end">
+
+                        <button class="btn btn-success">
+
+                            Lưu
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
